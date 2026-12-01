@@ -73,7 +73,7 @@ jobs:
       security-events: write
       contents: read
     env:
-      PINNED_GOVULNCHECK: golang.org/x/vuln/cmd/govulncheck@v1.9.0
+      PINNED_GOVULNCHECK: golang.org/x/vuln/cmd/govulncheck@v1.10.0
     steps:
       - name: Reject an unknown go-toolchain
         env:
