@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   vendor-hash:
-    uses: stubbedev/lys-ci/.github/workflows/regenerate.yml@1637cefd1614eafc73e1f11c2cdff559ba4d3930
+    uses: stubbedev/lys-ci/.github/workflows/regenerate.yml@da3b6d13484c3cb7245cd58544216beb4d72ea08
     with:
       recipe: ${{ inputs.recipe }}
       paths: "*.nix"
