@@ -21,10 +21,13 @@ runs:
           extra-substituters = https://xilos.dev/c/stubbedev/main
           extra-trusted-public-keys = xilos.dev/stubbedev/main-1:397R6S49v/FSvP+mZ3HlKrVN1KXhgzHIEIHxA/UuG6Y=
 
+    - id: nix
+      shell: bash
+      run: echo "version=$(nix --version | awk '{print $NF}')" >> "$GITHUB_OUTPUT"
     - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
       with:
-        primary-key: nix-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ hashFiles('flake.lock') }}
-        restore-prefixes-first-match: nix-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-
+        primary-key: nix-${{ steps.nix.outputs.version }}-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ hashFiles('flake.lock') }}
+        restore-prefixes-first-match: nix-${{ steps.nix.outputs.version }}-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-
         gc-max-store-size-linux: 6G
 
     - id: cache-day
